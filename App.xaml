@@ -1,0 +1,44 @@
+<Application x:Class="LibraryManagementSystem.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewmodels="clr-namespace:LibraryManagementSystem.ViewModels"
+             xmlns:views="clr-namespace:LibraryManagementSystem.Views">
+    
+    <Application.Resources>
+        <!-- 
+             MVVM FRAME-LESS NAVIGATION DEFINITIONS:
+             These implicit DataTemplates tell WPF: 
+             "Whenever you see a ViewModel of type X, automatically render the View of type Y!"
+             This enables us to switch views dynamically inside the MainWindow's ContentControl
+             without ever putting navigation code in our view files.
+        -->
+        <DataTemplate DataType="{x:Type viewmodels:LoginViewModel}">
+            <views:LoginView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodels:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodels:AddBookViewModel}">
+            <views:AddBookView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodels:SearchViewModel}">
+            <views:SearchView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodels:BorrowViewModel}">
+            <views:BorrowView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodels:ReturnViewModel}">
+            <views:ReturnView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewmodels:ViewAllBooksViewModel}">
+            <views:ViewAllBooksView />
+        </DataTemplate>
+
+    </Application.Resources>
+</Application>
